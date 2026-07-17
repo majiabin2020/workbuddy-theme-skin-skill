@@ -1,0 +1,472 @@
+/* ====================================================================
+ * WorkBuddy 主题 CSS 模板
+ * 覆盖 WorkBuddy 5.2.x 全部主要 UI 区域
+ *
+ * 使用方法:
+ *   1. 运行 extract_colors.py 从图片提取颜色，或手动填写下方变量
+ *   2. 将此文件复制到 ~/.workbuddy/themes/<theme-name>/theme.css
+ *   3. 按需修改 :root 中的颜色变量
+ *   4. 可选: 取消注释背景图和磨砂玻璃相关规则
+ *   5. 用 inject.js 注入到 WorkBuddy
+ * ==================================================================== */
+
+/* ── 全局色彩变量 ── */
+/* 从 extract_colors.py 输出粘贴到这里，或手动填写 */
+:root {
+  --t-bg:       #F0EBE0;   /* 页面背景 */
+  --t-surface:  #F7F2E8;   /* 卡片/面板背景 */
+  --t-card:     #FAF5EA;   /* 卡片背景（更亮） */
+  --t-hover:    #E5DBC8;   /* hover 态 */
+  --t-active:   #DDD0B8;   /* active 态 */
+  --t-border:   #D6C9B0;   /* 边框 */
+  --t-border-s: #E8DFD0;   /* 浅边框 */
+  --t-text:     #3D2E1F;   /* 主文字 */
+  --t-text2:    #6B5740;   /* 次文字 */
+  --t-text3:    #9A8770;   /* 弱文字 */
+  --t-accent:   #B8956A;   /* 主题强调色 */
+  --t-accent-h: #A07E54;   /* 强调色 hover */
+  --t-accent-s: #E5D5BC;   /* 强调色浅色 */
+  --t-link:     #8B6F47;   /* 链接色 */
+  --t-green:    #7A8B5C;   /* 成功/完成色 */
+  --t-warn:     #C8956A;   /* 警告色 */
+  --t-red:      #B66A5A;   /* 错误色 */
+  --t-shadow:   rgba(102,80,50,.07);
+  --t-shadow-s: rgba(102,80,50,.16);
+}
+
+/* ── 0. 底层 ── */
+html, body, #root { background:var(--t-bg)!important; color:var(--t-text)!important; }
+::selection { background:var(--t-accent-s)!important; color:var(--t-text)!important; }
+
+/* ── 隐藏广告按钮（可选） ── */
+.growth-plan-entry,
+[class*="growth-plan-entry"] { display:none!important; }
+
+/* ===================================================================
+ * 1. 侧边栏
+ * =================================================================== */
+.conversation-sidebar,
+.sidebar-next,
+.sidebar-next-body,
+[class*="sidebar"] { background:var(--t-card)!important; }
+
+.sidebar-next-top-button,
+.sidebar-next-top-button--menu,
+.sidebar-next-top-button--maximize { background:var(--t-surface)!important; color:var(--t-text)!important; }
+.sidebar-next-top-button:hover { background:var(--t-hover)!important; }
+
+.sidebar-next-main-header { background:var(--t-surface)!important; border-bottom:1px solid var(--t-border)!important; }
+.sidebar-next-main-header__left,
+.sidebar-next-main-header__actions { color:var(--t-text)!important; }
+
+.sidebar-next-inline-nav { background:transparent!important; }
+
+.sidebar-next-collapse-toggle { background:transparent!important; color:var(--t-text2)!important; }
+.sidebar-next-collapse-toggle:hover { color:var(--t-accent)!important; }
+
+/* 底部用户菜单 */
+.user-menu,
+.user-menu-trigger,
+.user-menu-trigger-wrapper { background:var(--t-surface)!important; border-top:1px solid var(--t-border-s)!important; color:var(--t-text)!important; }
+.user-menu-trigger:hover { background:var(--t-hover)!important; }
+.user-menu-trigger-name,
+.user-menu-trigger-name-group { color:var(--t-text)!important; }
+.user-menu-trigger-avatar { border:1px solid var(--t-border)!important; }
+
+/* ===================================================================
+ * 2. 对话列表区
+ * =================================================================== */
+.conversation-list { background:var(--t-bg)!important; }
+.conversation-list-content { background:var(--t-bg)!important; }
+.conversation-list-header { background:var(--t-surface)!important; border-bottom:1px solid var(--t-border)!important; color:var(--t-text)!important; }
+.conversation-list-topbar { background:var(--t-surface)!important; }
+.conversation-list-topbar-actions { color:var(--t-text2)!important; }
+.conversation-list-footer { background:var(--t-surface)!important; border-top:1px solid var(--t-border)!important; }
+.conversation-list-logo,
+.conversation-list-logo-row { color:var(--t-text)!important; }
+.conversation-list-search-button { background:var(--t-surface)!important; color:var(--t-text2)!important; border:1px solid var(--t-border)!important; border-radius:8px!important; }
+.conversation-list-version-badge { background:var(--t-accent-s)!important; color:var(--t-accent-h)!important; }
+
+/* 对话 tab */
+.conversation-list-tabs { background:var(--t-surface)!important; border-bottom:1px solid var(--t-border)!important; }
+.conversation-list-tab-row { background:transparent!important; }
+.conversation-list-tab-button,
+.conversation-list-tab-button-box { background:transparent!important; color:var(--t-text2)!important; border-radius:6px!important; }
+.conversation-list-tab-button:hover { background:var(--t-hover)!important; color:var(--t-text)!important; }
+.conversation-list-tab-button-sub { color:var(--t-text3)!important; }
+.conversation-list-tab-action-button,
+.conversation-list-tab-button-more { background:transparent!important; color:var(--t-text2)!important; }
+.conversation-list-tab-action-button:hover { background:var(--t-hover)!important; }
+.conversation-list-tab-actions { color:var(--t-text2)!important; }
+
+/* 对话项卡片 */
+.conversation-item { background:var(--t-card)!important; border-radius:8px!important; border:1px solid transparent!important; }
+.conversation-item:hover { background:var(--t-hover)!important; border-color:var(--t-border-s)!important; }
+
+/* agent card */
+.conversation-agent-card,
+.conversation-agent-card--group-child { background:var(--t-card)!important; border-radius:8px!important; }
+.conversation-agent-card:hover { background:var(--t-hover)!important; }
+.agent-card-more-button { background:transparent!important; color:var(--t-text2)!important; }
+
+/* 对话分组 */
+.conversation-section { background:transparent!important; }
+.conversation-section-label,
+.conversation-section-label-text,
+.conversation-section-label-groups { color:var(--t-text3)!important; }
+.conversation-section-content { background:transparent!important; }
+.conversation-section-chevron,
+.conversation-section-chevron-expanded { color:var(--t-text3)!important; }
+.conversation-show-more-button { background:transparent!important; color:var(--t-accent)!important; border-radius:6px!important; }
+.conversation-show-more-button:hover { background:var(--t-hover)!important; }
+.conversation-section-compact-btn { background:transparent!important; color:var(--t-text2)!important; }
+
+/* 筛选 */
+.task-filter-trigger,
+.conversation-list-task-filter-trigger { background:var(--t-surface)!important; color:var(--t-text2)!important; border:1px solid var(--t-border)!important; border-radius:6px!important; }
+.task-filter-trigger:hover { background:var(--t-hover)!important; }
+
+/* ===================================================================
+ * 3. 主内容区
+ * =================================================================== */
+.main-content,
+.main-content--chat,
+.teams-main-content,
+[class*="_mainArea_"],
+[class*="_contentWrapper_"],
+[class*="_content_"] { background:var(--t-bg)!important; }
+
+.chat-container,
+.wb-cb-chat,
+[class*="_cbChat_"],
+[class*="_container_pf4c4"],
+[class*="_container_axgft"],
+[class*="_container_qeqjw"] { background:var(--t-bg)!important; }
+
+/* 对话消息包裹器 */
+[class*="_chatMessageContainer_"],
+.group-messages { background:transparent!important; }
+
+/* -------------------------------------------------------------------
+ * 3.1 会话顶部标题栏（最容易遗漏，原生白色）
+ * ------------------------------------------------------------------- */
+.workbuddy-topbar,
+.workbuddy-topbar--mac { background:var(--t-surface)!important; border-bottom:1px solid var(--t-border-s)!important; }
+.workbuddy-topbar-title,
+.workbuddy-topbar-title--workspace,
+.workbuddy-topbar-title-area,
+.workbuddy-topbar-options,
+.workbuddy-topbar-left,
+.workbuddy-topbar-actions { background:transparent!important; color:var(--t-text)!important; }
+.workbuddy-topbar-title { color:var(--t-text)!important; }
+.workbuddy-topbar-edit-button { background:var(--t-hover)!important; color:var(--t-text2)!important; border:1px solid var(--t-border-s)!important; border-radius:6px!important; }
+.workbuddy-topbar-edit-button:hover { background:var(--t-active)!important; color:var(--t-accent-h)!important; }
+
+/* 顶栏图标按钮 */
+.workbuddy-topbar-actions .cb-button--icon-only,
+.workbuddy-topbar-actions .wb-button--ghost { background:transparent!important; color:var(--t-text2)!important; }
+.workbuddy-topbar-actions .cb-button--icon-only:hover,
+.workbuddy-topbar-actions .wb-button--ghost:hover { background:var(--t-hover)!important; color:var(--t-text)!important; }
+
+/* -------------------------------------------------------------------
+ * 3.2 背景图（可选 — 取消注释并替换图片路径）
+ * ------------------------------------------------------------------- */
+/*
+.main-content--chat,
+.main-content {
+  background: url("file:///path/to/your/image.jpg") right center / auto 100% no-repeat !important;
+  background-color: var(--t-bg) !important;
+}
+.chat-container,
+.wb-cb-chat {
+  background: transparent !important;
+}
+[class*="_gridViewItem_48kdk"] {
+  background: transparent !important;
+}
+*/
+
+/* ===================================================================
+ * 4. 头部/标题栏
+ * =================================================================== */
+[class*="_header_"],
+[class*="_headerClickable_"],
+[class*="_headerTopPadding_"],
+.conversation-list-header { background:var(--t-surface)!important; }
+[class*="_headerRight_"] { color:var(--t-text)!important; }
+[class*="_headerIcon_"] { color:var(--t-text2)!important; }
+.workbuddy-topbar-title--workspace,
+.workspace-more-button { color:var(--t-text)!important; }
+
+/* ===================================================================
+ * 5. 消息内容
+ * =================================================================== */
+/* AI 助手消息 */
+.cb-assistant-message,
+.assistant-message,
+[class*="_assistantMessage_"],
+[class*="_assistantRow_"] {
+  background: var(--t-card) !important;
+  border: 1px solid var(--t-border-s) !important;
+  border-radius: 12px !important;
+}
+
+/* 磨砂玻璃效果（可选 — 取消注释启用） */
+/*
+[class*="_assistantMessage_"],
+[class*="_assistantRow_"] {
+  background: rgba(250, 245, 234, 0.70) !important;
+  backdrop-filter: blur(24px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.15) !important;
+  border: 1px solid rgba(214, 201, 176, 0.35) !important;
+}
+[class*="_assistantMessage_"] pre,
+[class*="_assistantMessage_"] code,
+[class*="_assistantMessage_"] .cb-markdown-pre-container,
+[class*="_assistantMessage_"] .cb-markdown-table-wrapper { background: var(--t-card) !important; backdrop-filter: none !important; }
+*/
+
+/* AI 内容 */
+[class*="_assistantMessageContent_"],
+[class*="_assistantTextContent_"],
+[class*="_assistantReasoningContent_"],
+.cb-markdown { color:var(--t-text)!important; }
+
+/* AI 推理块 */
+[class*="_assistantReasoningHeader_"] { background:var(--t-hover)!important; color:var(--t-text2)!important; border-radius:6px!important; }
+[class*="_assistantReasoningContent_"] { background:var(--t-surface)!important; border-left:2px solid var(--t-accent)!important; }
+
+/* 用户消息 */
+[class*="_userMessage_"],
+[class*="_userMessageBubble_"],
+[class*="_userMessageText_"],
+[class*="_userMessageWrapper_"] {
+  background: var(--t-surface) !important;
+  color: var(--t-text) !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--t-border-s) !important;
+}
+
+/* 磨砂玻璃 — 用户消息（可选） */
+/*
+[class*="_userMessage_"],
+[class*="_userMessageBubble_"],
+[class*="_userMessageText_"],
+[class*="_userMessageWrapper_"] {
+  background: rgba(247, 242, 232, 0.80) !important;
+  backdrop-filter: blur(20px) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.1) !important;
+  border: 1px solid rgba(214, 201, 176, 0.3) !important;
+}
+*/
+
+/* 欢迎卡片（磨砂玻璃 — 可选） */
+/*
+[class*="_chatMessageBox_"] {
+  background: rgba(247, 242, 232, 0.25) !important;
+  backdrop-filter: blur(30px) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.1) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(214, 201, 176, 0.3) !important;
+}
+*/
+/* 不透明版本（默认） */
+[class*="_chatMessageBox_"] { background:var(--t-surface)!important; border-radius:12px!important; border:1px solid var(--t-border-s)!important; }
+
+/* loading 消息 */
+[class*="_loadingMessage_"],
+[class*="_loadingContent_"] { background:var(--t-surface)!important; color:var(--t-text3)!important; }
+
+/* 时间提示 */
+.cb-message-time-tip,
+[class*="_message_time_tip_"],
+[class*="_time_"],
+[class*="_timeContainer_"],
+[class*="_timeWrapper_"] { color:var(--t-text3)!important; }
+
+/* 消息工具栏 */
+[class*="_userMessageToolbar_"],
+[class*="_userMessageToolbar__action_"],
+[class*="_messageActions_"],
+[class*="_buttonToolbar_"] { background:transparent!important; color:var(--t-text2)!important; }
+[class*="_userMessageToolbar__action_"]:hover { background:var(--t-hover)!important; color:var(--t-text)!important; }
+
+/* ===================================================================
+ * 6. 输入区
+ * =================================================================== */
+[class*="_input-area-container_"],
+[class*="_inputBottom_"] { background:var(--t-surface)!important; border-top:1px solid var(--t-border)!important; }
+
+input, textarea, [contenteditable="true"],
+[class*="_editable_"] { background:var(--t-card)!important; color:var(--t-text)!important; border:1px solid var(--t-border)!important; border-radius:10px!important; caret-color:var(--t-accent)!important; }
+input:focus, textarea:focus, [contenteditable="true"]:focus { border-color:var(--t-accent)!important; box-shadow:0 0 0 3px var(--t-accent-s)!important; outline:none!important; }
+::placeholder { color:var(--t-text3)!important; }
+
+/* ===================================================================
+ * 7. 右侧详情面板
+ * =================================================================== */
+.detail-panel,
+.detail-panel-container { background:var(--t-surface)!important; border-left:1px solid var(--t-border)!important; }
+.detail-panel--no-header { background:var(--t-surface)!important; }
+.detail-sidebar,
+.detail-sidebar--overview-only { background:var(--t-card)!important; }
+.detail-sidebar__body { background:var(--t-bg)!important; }
+.detail-sidebar__header-slot { background:var(--t-surface)!important; border-bottom:1px solid var(--t-border)!important; color:var(--t-text)!important; }
+.detail-layout { background:var(--t-surface)!important; }
+.detail-layout__content { background:var(--t-bg)!important; }
+.detail-layout__top { background:var(--t-surface)!important; }
+.detail-layout--stacked { background:var(--t-surface)!important; }
+.cb-overview-panel { background:var(--t-surface)!important; }
+
+/* ===================================================================
+ * 8. 任务进度
+ * =================================================================== */
+.cb-task-progress,
+.cb-overview-section--task-progress { background:var(--t-card)!important; border-radius:10px!important; padding:14px!important; }
+.cb-task-progress__step { color:var(--t-text)!important; }
+.cb-task-progress__step--completed { color:var(--t-green)!important; }
+.cb-task-progress__step--in-progress { color:var(--t-accent)!important; }
+.cb-task-progress__step-text { color:var(--t-text)!important; font-size:13px!important; }
+.cb-task-progress__step-connector { background:var(--t-border)!important; }
+.cb-task-progress__step--completed .cb-task-progress__step-connector { background:var(--t-green)!important; }
+.cb-task-progress__step-icon { color:var(--t-text3)!important; }
+.cb-task-progress__step--completed .cb-task-progress__step-icon { color:var(--t-green)!important; }
+.cb-task-progress__step--in-progress .cb-task-progress__step-icon { color:var(--t-accent)!important; }
+
+/* ===================================================================
+ * 9. 按钮
+ * =================================================================== */
+button, .cb-button, .wb-button,
+[class*="_actionButton_"],
+.fixed-action-button { background:var(--t-surface)!important; color:var(--t-text)!important; border:1px solid var(--t-border)!important; border-radius:8px!important; transition:all .18s ease!important; }
+button:hover, .cb-button:hover, .wb-button:hover,
+[class*="_actionButton_"]:hover { background:var(--t-hover)!important; border-color:var(--t-border)!important; }
+button:active { background:var(--t-active)!important; }
+[class*="_actionButtonDisabled_"] { opacity:.4!important; }
+
+.cb-button--primary, .wb-button--primary { background:var(--t-accent)!important; color:#FAF5EA!important; border-color:var(--t-accent)!important; }
+.cb-button--primary:hover { background:var(--t-accent-h)!important; }
+
+.cb-button--secondary, .wb-button--ghost, .cb-button--icon-only { background:transparent!important; border-color:transparent!important; color:var(--t-text2)!important; }
+.cb-button--secondary:hover, .wb-button--ghost:hover { background:var(--t-hover)!important; }
+.cb-button--small { border-radius:6px!important; padding:3px 8px!important; font-size:12px!important; }
+
+/* ===================================================================
+ * 10. 视图选择器
+ * =================================================================== */
+.view-selector-root,
+.view-selector-dropdown,
+.view-selector-pill { background:var(--t-surface)!important; color:var(--t-text)!important; border:1px solid var(--t-border)!important; border-radius:6px!important; }
+.view-selector-pill:hover { background:var(--t-hover)!important; }
+.view-selector-pill__label { color:var(--t-text)!important; }
+.view-selector-pill__chevron { color:var(--t-text3)!important; }
+
+/* ===================================================================
+ * 11. 工作空间/容器
+ * =================================================================== */
+.teams-container,
+.teams-content-wrapper { background:var(--t-bg)!important; }
+[class*="_container_1a264"],
+[class*="_container_1h7yd"],
+[class*="_container_1i757"] { background:var(--t-card)!important; border-radius:8px!important; border:1px solid var(--t-border-s)!important; }
+
+/* ===================================================================
+ * 12. 卡片
+ * =================================================================== */
+[class*="_card_"],
+[class*="_selected_d0xfh_"],
+[class*="_compact_"] { background:var(--t-card)!important; }
+[class*="_gridViewItem_"] { background:var(--t-card)!important; border:1px solid var(--t-border-s)!important; border-radius:10px!important; }
+[class*="_gridViewItem_"]:hover { background:var(--t-hover)!important; }
+[class*="_disabled_48kdk"] { opacity:.5!important; }
+
+/* ===================================================================
+ * 13. 代码 & 表格
+ * =================================================================== */
+code, pre { background:var(--t-hover)!important; color:var(--t-text)!important; border-radius:6px!important; }
+pre { padding:12px 16px!important; line-height:1.6!important; }
+code:not(pre code) { padding:2px 6px!important; font-size:.92em!important; color:var(--t-accent-h)!important; }
+.cb-markdown-pre__header,
+.cb-markdown-pre-container { background:var(--t-hover)!important; border-bottom:1px solid var(--t-border)!important; color:var(--t-text2)!important; }
+.cb-markdown-table-wrapper { background:var(--t-card)!important; border:1px solid var(--t-border-s)!important; border-radius:8px!important; }
+
+/* ===================================================================
+ * 14. 弹窗
+ * =================================================================== */
+[class*="_dialog_"],
+[class*="_modal_"],
+[class*="_popover_"],
+[class*="_overlay_"],
+[role="dialog"] { background:var(--t-surface)!important; border-radius:14px!important; box-shadow:0 12px 40px var(--t-shadow-s)!important; }
+
+/* ===================================================================
+ * 15. 下拉菜单
+ * =================================================================== */
+[class*="_dropdownRoot_"],
+[class*="_dropdown_"],
+[class*="_moreMenu_"],
+.iframe-menu-host { background:var(--t-card)!important; border:1px solid var(--t-border)!important; border-radius:10px!important; box-shadow:0 8px 24px var(--t-shadow)!important; color:var(--t-text)!important; }
+
+/* ===================================================================
+ * 16. 图标
+ * =================================================================== */
+.wb-icon,
+[class*="_icon_"],
+[class*="_statusIcon_"],
+[class*="_ratingButton_"] { color:var(--t-text2)!important; }
+.wb-icon:hover { color:var(--t-accent)!important; }
+
+/* ===================================================================
+ * 17. 链接
+ * =================================================================== */
+a, [class*="_link_"] { color:var(--t-link)!important; text-decoration:none!important; }
+a:hover { color:var(--t-accent-h)!important; text-decoration:underline!important; }
+
+/* ===================================================================
+ * 18. 滚动条
+ * =================================================================== */
+::-webkit-scrollbar { width:8px;height:8px; }
+::-webkit-scrollbar-track { background:var(--t-bg)!important; }
+::-webkit-scrollbar-thumb { background:var(--t-border)!important; border-radius:4px; }
+::-webkit-scrollbar-thumb:hover { background:var(--t-text3)!important; }
+
+/* ===================================================================
+ * 19. 折叠面板
+ * =================================================================== */
+.collapsible-section-header { background:var(--t-surface)!important; color:var(--t-text)!important; border-bottom:1px solid var(--t-border-s)!important; }
+.collapsible-section-content { background:var(--t-bg)!important; }
+
+/* ===================================================================
+ * 20. 调整手柄
+ * =================================================================== */
+[class*="_resizeHandle_"] { background:var(--t-border)!important; }
+[class*="_resizeHandle_"]:hover { background:var(--t-accent)!important; }
+
+/* ===================================================================
+ * 21. 执行命令/写文件 压缩视图
+ * =================================================================== */
+.execute-command-compact__header,
+.write-file-compact__header { background:var(--t-surface)!important; color:var(--t-text)!important; border-bottom:1px solid var(--t-border)!important; }
+
+/* ===================================================================
+ * 22. Avatar
+ * =================================================================== */
+.avatar-row-main,
+.avatar-container { background:transparent!important; }
+.user-menu-trigger-avatar-img { border:1px solid var(--t-border)!important; border-radius:50%!important; }
+
+/* ===================================================================
+ * 23. 内容覆盖层
+ * =================================================================== */
+[class*="_contentOverlayWrapper_"],
+[class*="_selector_pf4c4"] { background:var(--t-surface)!important; }
+
+/* ===================================================================
+ * 24. 所有元素 hover 过渡
+ * =================================================================== */
+.conversation-item, button, .cb-button, .wb-button,
+[class*="_card_"], [class*="_assistantRow_"], [class*="_userMessage_"],
+[class*="_gridViewItem_"], input, textarea, [class*="_editable_"],
+[class*="_conversationAgentCard_"], [class*="_dropdown_"] {
+  transition:all .18s ease!important;
+}
